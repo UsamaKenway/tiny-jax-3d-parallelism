@@ -1,0 +1,36 @@
+run_name: dp2_tp2_smoke
+
+model:
+  vocab_size: 1024
+  seq_len: 128
+  d_model: 128
+  n_layers: 2
+  n_heads: 4
+  d_ff: 512
+  dropout: 0.0
+  dtype: float32
+  param_dtype: float32
+
+data:
+  synthetic: true
+
+parallel:
+  dp: 2
+  tp: 2
+  pp: 1
+  require_homogeneous: true
+
+optim:
+  learning_rate: 0.0003
+  min_learning_rate: 0.00003
+  warmup_steps: 2
+  weight_decay: 0.1
+  grad_clip_norm: 1.0
+
+training:
+  seed: 0
+  batch_size: 8
+  steps: 10
+  log_every: 1
+  save_every: 0
+  checkpoint_dir: checkpoints
